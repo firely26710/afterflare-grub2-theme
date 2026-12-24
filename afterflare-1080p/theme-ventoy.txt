@@ -87,7 +87,7 @@ terminal-height: "80%"
   color = "#8dd6f2"
   align = "left"
   left = 120
-  top = 1017
+  top = "94%+1"
   width = 1350
   height = 40
 }

@@ -112,6 +112,7 @@
 
 - [GRUB2 · 1080p](previews/preview-1080p.png) / [2K](previews/preview-2k.png)
 - [Ventoy · 1080p 中文热键](previews/preview-1080p-ventoy-zh.png) / [英文热键](previews/preview-1080p-ventoy-en.png) / [2K](previews/preview-2k-ventoy-en.png)
+- [Ventoy · 2560×1600 实际启动截图（QEMU UEFI）](previews/qemu-ventoy-2560x1600-actual.png)
 - [滚动条（12 项、显示 9 项）](previews/preview-1080p-scroll.png)
 - [帮助窗样式（示意）](previews/preview-1080p-help.png)
 
@@ -131,12 +132,14 @@
 - QEMU 11.1.4 + OVMF：GNU GRUB 2.14 UEFI 1920×1080 实际启动主题，菜单、选中条、字体、动态倒计时、方向键切换均正常。
 - QEMU 11.1.4（BIOS）+ Ventoy 1.1.19 1920×1080：`theme-ventoy.txt` 加载正常，`@VTOY_HOTKEY_TIP@` 正常显示，选中条与字体正常。
 - 换用用户新字标并重新生成后，又在 QEMU 11.1.4 里复测了 GRUB 2.14 UEFI 与 Ventoy 1.1.19 BIOS 的 1080p 启动（上方三张实机截图即最新结果）。
+- 2560×1600 UEFI QEMU 实测（临时 `gfxmode=2560x1600`，64 MB VGA）：`resolution_fit` 命中 `theme-2560x1600.txt`，热键提示贴底并与 Ventoy 版本信息同基线（[截图](previews/qemu-ventoy-2560x1600-actual.png)）。
 - 实测遇到并修复：GRUB 全局属性（`terminal-border` 等）的值必须加引号；Ventoy 的 `ventoy_left_top_color` 百分比不能写小数（当前用 `43%@95%`）。
 
 ## 注意事项 / FAQ
 
 - **倒计时不显示？** 主题使用两条 `id = "__timeout__"` 标签，初始 `visible=false`，只有配置里 `set timeout=N` 才由 GRUB 动态显示；没有 timeout 就隐藏是正常行为。Ventoy 默认没有 timeout。
 - **滚动条什么时候出现？** 一屏 9 项；总数多于 9 时出现。公式是 `(height + item_spacing - 2*item_padding - 上下padding) / (item_height + item_spacing)`，1080p `height=630`、2K `height=846`。
+- **非标准分辨率（2560×1600 等）**：Ventoy 热键标签的 `top` 已改成相对值 `"94%+1"`（不再用写死像素的 1355/1017），高度变化时仍贴底并与版本信息同一基线。`resolution_fit` 另外支持 `afterflare-2k/theme-2560x1600.txt`（16:10 用 2K 布局）和 `afterflare-1080p/theme-1920x1200.txt`（16:10 用 1080p 布局）。
 - **Ventoy 版本信息和热键提示**：位置与颜色写在 `theme-ventoy.txt` 的**第一行**（不能在它前面加空行/注释/BOM）：`ventoy_left_top_color: "@43%@95%@#8dd6f2@"`。Ventoy 打开主题时会解析它并设置 `VTLE_LFT/VTLE_TOP/VTLE_CLR`，所以 **`ventoy.json` 里不要再写 `ventoy_left` / `ventoy_top` / `ventoy_color`**。热键标签用 MiSans Small 18（2K: 24），同色同基线。**不要改成 `94.8%` 等小数**，Ventoy 1.1.19 可能崩溃。
 - **普通 GRUB2 与 Ventoy 提示不同**：GRUB2 版底部是烘焙的 `Enter / e / c / Tab`；Ventoy 版只有 `@VTOY_HOTKEY_TIP@` 动态标签，由 Ventoy 按当前语言显示 `L / F1–F6`。
 - **缺字或方框**：先确认 `loadfont` 的 4 个 PF2 已加载（且与分辨率对应），再 `set theme=...`。
