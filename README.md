@@ -15,6 +15,7 @@
 - **双分辨率**：1920×1080 与 2560×1440 独立渲染；2K 版不是把 1080p 简单拉大。
 - **双平台**：普通 GRUB2 用 `theme.txt`，Ventoy 用 `theme-ventoy.txt`。
 - **人物修复（官方原图）**：用 2560×1440 官方原图经 SIFT + ECC 对齐、isnet-anime 整人抠图后，替换回原背景里的人物（含头发、服装与光翼）；原背景构图保持不变，不是把整个背景换成官方图。
+- **右下角新字标**：换成用户重新抠的 1909×824 透明 PNG（无损原图，已存为 `source/wordmark-cutout.png`）；右边距 66、底对齐 y=1075，使用 440px 宽并加贴字形的柔和阴影。
 - **9 项可见菜单**：一屏显示 9 项；条目超过 9 个时自动出现滚动条。
 - **中英双语动态倒计时**：`Booting in %d s · %d 秒后自动启动`，用 GRUB 标准 `__timeout__` 标签；没有 timeout 时自动隐藏。
 - **星辉选中条**：由 `source/selection-original.png` 做九宫格，左端带 ▶，右端带星芒；选中/未选中文字基线对齐。
@@ -88,7 +89,7 @@
 ├─ afterflare-2k/      # 2560×1440 完整主题
 ├─ configs/            # Ventoy JSON 与 GRUB 的 loadfont/theme 片段
 ├─ previews/           # 预览图 + QEMU 实机验证截图
-├─ source/             # 原始素材：背景（人物已修）、官方原图、选中条、字标原图与透明抠图
+├─ source/             # 原始素材：背景（人物已修）、官方原图、选中条、用户新抠的透明字标
 ├─ licenses/           # Orbitron OFL 与 MiSans 许可
 ├─ README.md
 ├─ LICENSE             # MIT（主题配置与文案；字体/美术除外）
@@ -127,7 +128,7 @@
 
 - QEMU 11.1.4 + OVMF：GNU GRUB 2.14 UEFI 1920×1080 实际启动主题，菜单、选中条、字体、动态倒计时、方向键切换均正常。
 - QEMU 11.1.4（BIOS）+ Ventoy 1.1.19 1920×1080：`theme-ventoy.txt` 加载正常，`@VTOY_HOTKEY_TIP@` 正常显示，选中条与字体正常。
-- 用官方原图完成整个人物修复后，又在 QEMU 11.1.4 里复测了 GRUB 2.14 UEFI 与 Ventoy 1.1.19 BIOS 的 1080p 启动（上方三张实机截图即本次结果）。
+- 换用用户新字标并重新生成后，又在 QEMU 11.1.4 里复测了 GRUB 2.14 UEFI 与 Ventoy 1.1.19 BIOS 的 1080p 启动（上方三张实机截图即最新结果）。
 - 实测遇到并修复：GRUB 全局属性（`terminal-border` 等）的值必须加引号；Ventoy 的 `ventoy_top` 不能写小数百分比。
 
 ## 注意事项 / FAQ
