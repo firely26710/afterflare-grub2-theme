@@ -1,0 +1,164 @@
+<div align="center">
+
+# Afterflare · 流萤·末光
+
+**GRUB2 / Ventoy 启动主题 · 1920×1080 + 2560×1440**
+
+《崩坏：星穹铁道》流萤·末光（Firefly · Afterflare）非官方同人主题
+
+</div>
+
+![Afterflare 1080p 预览](previews/preview-1080p.png)
+
+## 特性
+
+- **双分辨率**：1920×1080 与 2560×1440 独立渲染；2K 版不是把 1080p 简单拉大。
+- **双平台**：普通 GRUB2 用 `theme.txt`，Ventoy 用 `theme-ventoy.txt`。
+- **9 项可见菜单**：一屏显示 9 项；条目超过 9 个时自动出现滚动条。
+- **中英双语动态倒计时**：`Booting in %d s · %d 秒后自动启动`，用 GRUB 标准 `__timeout__` 标签；没有 timeout 时自动隐藏。
+- **星辉选中条**：由 `source/selection-original.png` 做九宫格，左端带 ▶，右端带星芒；选中/未选中文字基线对齐。
+- **子菜单、帮助窗、命令行终端**：深蓝玻璃面板 `terminal_*.png`。
+- **字体**：Orbitron + MiSans，转成 GRUB PF2 位图字库（Menu 30/40、Small 22/29、Small 18/24、Orbitron 24/32）。
+- **Ventoy 底部统一**：`@VTOY_HOTKEY_TIP@` 热键提示与 Ventoy 版本信息同色同基线，`ventoy_left` 43% / `ventoy_top` 95%。
+- **Ventoy 兼容性修正**：`ventoy_top` 必须写整数百分比（94.8% 会让 Ventoy 1.1.19 double free 崩溃）；`configs/` 里已改成 95%。
+
+## 下载
+
+- **推荐**：到 [GitHub Releases](https://github.com/firely26710/afterflare-grub2-theme/releases/latest) 下载 zip：
+  - `afterflare-1080p.zip` — 1080p 主题包
+  - `afterflare-2k.zip` — 2K 主题包
+  - `afterflare-all.zip` — 全部内容（两套主题 + 预览 + 配置 + 许可）
+- 或者 `git clone https://github.com/firely26710/afterflare-grub2-theme.git`
+
+## 快速安装（Ventoy）
+
+1. 把 `afterflare-1080p` 和 `afterflare-2k` 两个文件夹都复制到 U 盘（第一分区）的 `/ventoy/theme/` 下（保留文件夹本身）：
+
+   ```text
+   /ventoy/theme/afterflare-1080p/
+   /ventoy/theme/afterflare-2k/
+   ```
+
+2. 选一个分辨率，把对应 JSON 内容作为 `/ventoy/ventoy.json`：
+
+   - 1080p → `configs/ventoy-1080p.json`（`gfxmode = 1920x1080`）
+   - 2K → `configs/ventoy-2k.json`（`gfxmode = 2560x1440`）
+
+   如果已有 `ventoy.json`，只把其中的 `theme` 对象合并进去，不要出现两个 `theme` 键；也可以用 VentoyPlugson 的 Theme Plugin 填同样内容。
+
+3. 重启进入 Ventoy。
+
+> 一定要用 `theme-ventoy.txt`。`theme.txt` 是普通 GRUB2 用的，底部烘焙了 GRUB 的 Enter/e/c/Tab 提示。另外只改主题文件而不写 `ventoy.json` 的 `theme` 项，Ventoy 不会启用它。
+
+## 快速安装（普通 GRUB2，Ubuntu / Debian 为例）
+
+1. 复制主题到 `/boot/grub/themes/`：
+
+   ```bash
+   sudo mkdir -p /boot/grub/themes
+   sudo cp -r afterflare-1080p /boot/grub/themes/
+   ```
+
+2. 编辑 `/etc/default/grub`，加入：
+
+   ```text
+   GRUB_THEME="/boot/grub/themes/afterflare-1080p/theme.txt"
+   GRUB_GFXMODE="1920x1080,auto"
+   ```
+
+3. 把 `configs/grub-1080p-snippet.cfg` 的内容附加到 `/etc/grub.d/40_custom`（文件自带的 `exec tail -n +3 $0` 之后），它包含 `loadfont` 行与 `set theme=...`。片段使用 `$prefix`（通常 `/boot/grub`），如果你的发行版不同请改路径。
+
+   ```bash
+   sudo cat configs/grub-1080p-snippet.cfg | sudo tee -a /etc/grub.d/40_custom
+   sudo update-grub
+   ```
+
+4. 重启。
+
+2K 安装同理：路径换成 `afterflare-2k`，`GRUB_GFXMODE` 改为 `2560x1440,auto`，片段用 `configs/grub-2k-snippet.cfg`。
+
+> **重要**：GRUB 的 PF2 字体不会从 `theme.txt` 自动加载。必须先用 `loadfont` 加载该分辨率 `fonts/` 下的 4 个 PF2（`menu30/40`、`small22/29`、`orbitron24/32`、`small18/24`），再 `set theme=...`。片段里已经写好。
+
+## 仓库结构
+
+```text
+.
+├─ afterflare-1080p/   # 1920×1080 完整主题（GRUB2：theme.txt；Ventoy：theme-ventoy.txt）
+├─ afterflare-2k/      # 2560×1440 完整主题
+├─ configs/            # Ventoy JSON 与 GRUB 的 loadfont/theme 片段
+├─ previews/           # 预览图 + QEMU 实机验证截图
+├─ source/             # 原始素材：背景、选中条、字标原图与透明抠图
+├─ licenses/           # Orbitron OFL 与 MiSans 许可
+├─ README.md
+├─ LICENSE             # MIT（主题配置与文案；字体/美术除外）
+└─ .gitignore          # _work/ 与 dist/ 不入库
+```
+
+每个分辨率文件夹包含：
+
+- `theme.txt` / `theme-ventoy.txt` — 两版主题配置
+- `background.png` / `background-ventoy.png` — 两版背景
+- `select_*.png` / `item_*.png` — 九宫格选中条与透明 item 底板（保证行距/基线）
+- `scrollbar_*.png` — 滚动条
+- `terminal_*.png` — 帮助窗 / 命令行面板
+- `fonts/*.pf2` — PF2 字库
+- `licenses/` — 字体许可副本
+
+## 预览
+
+- [GRUB2 · 1080p](previews/preview-1080p.png) / [2K](previews/preview-2k.png)
+- [Ventoy · 1080p 中文热键](previews/preview-1080p-ventoy-zh.png) / [英文热键](previews/preview-1080p-ventoy-en.png) / [2K](previews/preview-2k-ventoy-en.png)
+- [滚动条（12 项、显示 9 项）](previews/preview-1080p-scroll.png)
+- [帮助窗样式（示意）](previews/preview-1080p-help.png)
+
+<details>
+<summary>更多截图：QEMU 实机验证</summary>
+
+![GRUB2 实机](previews/qemu-grub-1080p-actual.png)
+![GRUB2 方向键切换](previews/qemu-grub-1080p-selection.png)
+![Ventoy 实机](previews/qemu-ventoy-1080p-actual.png)
+
+</details>
+
+预览图由同一套字体、切片和坐标合成；真正在 GRUB 里的中文是 1-bit 位图字形，边缘会比预览略硬。
+
+## 已验证
+
+- QEMU 11.1.4 + OVMF：GNU GRUB 2.14 UEFI 1920×1080 实际启动主题，菜单、选中条、字体、动态倒计时、方向键切换均正常。
+- QEMU 11.1.4（BIOS）+ Ventoy 1.1.19 1920×1080：`theme-ventoy.txt` 加载正常，`@VTOY_HOTKEY_TIP@` 正常显示，选中条与字体正常。
+- 上面三张 QEMU 实机截图是在“9 项菜单”和“Ventoy 底部统一”之前拍的，是核心功能验证记录；这两次纯排版调整后没有再跑 QEMU。
+- 实测遇到并修复：GRUB 全局属性（`terminal-border` 等）的值必须加引号；Ventoy 的 `ventoy_top` 不能写小数百分比。
+
+## 注意事项 / FAQ
+
+- **倒计时不显示？** 主题使用两条 `id = "__timeout__"` 标签，初始 `visible=false`，只有配置里 `set timeout=N` 才由 GRUB 动态显示；没有 timeout 就隐藏是正常行为。Ventoy 默认没有 timeout。
+- **滚动条什么时候出现？** 一屏 9 项；总数多于 9 时出现。公式是 `(height + item_spacing - 2*item_padding - 上下padding) / (item_height + item_spacing)`，1080p `height=630`、2K `height=846`。
+- **Ventoy 版本信息和热键提示**：`ventoy_left: 43%`、`ventoy_top: 95%`、`ventoy_color: #8dd6f2`，热键标签用 MiSans Small 18（2K: 24），同色同基线。**不要改成 `94.8%` 等小数**，Ventoy 1.1.19 可能崩溃。
+- **普通 GRUB2 与 Ventoy 提示不同**：GRUB2 版底部是烘焙的 `Enter / e / c / Tab`；Ventoy 版只有 `@VTOY_HOTKEY_TIP@` 动态标签，由 Ventoy 按当前语言显示 `L / F1–F6`。
+- **缺字或方框**：先确认 `loadfont` 的 4 个 PF2 已加载（且与分辨率对应），再 `set theme=...`。
+- **`theme.txt` 与 `theme-ventoy.txt` 都要改**：如果调字号/位置，两份配置都要改。
+- **2K 背景**：由 1672×941 原图 Lanczos 放大 1.53 倍并轻锐化；想要更锐利可以用更高清原图重新生成。
+- **帮助窗示例**：`preview-1080p-help.png` 里的文字是示意，真实帮助内容由 GRUB 显示。
+- 角色与原始美术素材版权归米哈游等原权利人所有；本主题为非官方同人作品，请勿商用再分发。
+
+## 字体与许可
+
+- **Orbitron** — © 2018 The Orbitron Project Authors，SIL Open Font License 1.1，见 `licenses/OFL-Orbitron.txt`。
+- **MiSans** — © Xiaomi（北京小米移动软件有限公司），《MiSans 字体知识产权许可协议》免费商用。见 `licenses/MiSans-license.pdf`；官方页面 <https://hyperos.mi.com/font>。本主题特别注明使用了 MiSans 字体，并已转换为 GRUB 的 PF2 位图格式。
+- 主题配置、文案与仓库内的原创部分：MIT，见 `LICENSE`。字体与角色/美术素材按各自的许可/权利归属。
+- 本仓库不是米哈游 / HoYoverse 官方项目。
+
+## English
+
+**Afterflare (Firefly · Afterflare)** is an unofficial fan-made boot theme for GRUB2 and Ventoy, featuring the character from *Honkai: Star Rail*.
+
+- `afterflare-1080p/` and `afterflare-2k/`: complete themes. Use `theme.txt` for GRUB2, `theme-ventoy.txt` for Ventoy.
+- Ventoy: copy the theme folders to `/ventoy/theme/` and use the matching JSON in `configs/` as `/ventoy/ventoy.json` (or merge its `theme` object).
+- GRUB2: copy a theme folder to `/boot/grub/themes/` and merge the matching `configs/grub-*-snippet.cfg` into `/etc/grub.d/40_custom`, then run `sudo update-grub`.
+- Fonts: Orbitron + MiSans, converted to GRUB PF2. The theme shows 9 menu items at once, with a scrollbar for longer lists, and a bilingual dynamic timeout label.
+
+## Credits
+
+- Character / original artwork: 《崩坏：星穹铁道》 流萤·末光 — miHoYo / HoYoverse (unofficial fan work).
+- Fonts: The Orbitron Project Authors (SIL OFL 1.1) · Xiaomi MiSans.
+- Built with Python, Pillow, fontTools, FreeType and rembg; validated on QEMU with GNU GRUB 2.14 UEFI and Ventoy 1.1.19 BIOS.

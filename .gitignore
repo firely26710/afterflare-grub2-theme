@@ -1,0 +1,10 @@
+_work/
+dist/
+__pycache__/
+*.pyc
+*.log
+*.ppm
+*.tmp
+*.bak
+Thumbs.db
+.DS_Store

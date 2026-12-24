@@ -1,0 +1,15 @@
+Afterflare — 流萤 · 末光 (GRUB2 / Ventoy theme)
+
+Fonts used in this theme:
+  Orbitron — Copyright 2018 The Orbitron Project Authors; SIL Open Font License 1.1.
+            See licenses/OFL-Orbitron.txt
+  MiSans   — Copyright Xiaomi (Beijing Xiaomi Mobile Software Co., Ltd.).
+            Used under the MiSans Font Intellectual Property License Agreement.
+            See licenses/MiSans-license.pdf and https://hyperos.mi.com/font
+            PF2 bitmap fonts in this folder are converted from MiSans.
+
+Artwork: the supplied Firefly · Afterflare image and the character belong to their
+respective rights holders (miHoYo / HoYoverse). This is an unofficial fan theme;
+please do not redistribute the artwork commercially.
+
+Theme layout and generated assets: free for personal use with this theme.

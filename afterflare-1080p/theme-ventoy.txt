@@ -1,0 +1,92 @@
+# ==========================================================================
+#  Afterflare -- 流萤 · 末光   |   1920x1080   |   Ventoy variant
+#  GRUB2 / Ventoy theme.  Fonts must be loaded separately (see README).
+# ==========================================================================
+
+title-text: ""
+desktop-image: "background-ventoy.png"
+desktop-image-scale-method: "stretch"
+desktop-color: "#020a16"
+
+terminal-font: "Afterflare MiSans Small 22"
+terminal-box: "terminal_*.png"
+terminal-border: "30"
+terminal-left: "8%"
+terminal-top: "10%"
+terminal-width: "84%"
+terminal-height: "80%"
+
++ boot_menu {
+  left = 80
+  top = 276
+  width = 760
+  height = 630
+
+  item_font = "Afterflare MiSans Menu 30"
+  selected_item_font = "Afterflare MiSans Menu 30"
+  item_color = "#d1eaff"
+  selected_item_color = "#ffffff"
+
+  item_height = 54
+  item_spacing = 16
+  item_padding = 0
+  item_icon_space = 0
+  icon_width = 0
+  icon_height = 0
+
+  # nine-slice highlight (includes the baked ▶ arrow and the right sparkle)
+  selected_item_pixmap_style = "select_*.png"
+  item_pixmap_style = "item_*.png"
+
+  scrollbar = true
+  scrollbar_width = 12
+  scrollbar_frame = "scrollbar_frame_*.png"
+  scrollbar_thumb = "scrollbar_thumb_*.png"
+  scrollbar_slice = "center"
+  scrollbar_left_pad = 6
+  scrollbar_right_pad = 0
+  scrollbar_top_pad = 0
+  scrollbar_bottom_pad = 0
+}
+
+# ---------------- dynamic countdown: English (Orbitron) ----------------
++ label {
+  id = "__timeout__"
+  text = "Booting in %d s"
+  visible = false
+  font = "Afterflare Orbitron 24"
+  color = "#e5f7ff"
+  align = "left"
+  left = 146
+  top = 219
+  width = 300
+  height = 40
+}
+
+# ---------------- dynamic countdown: Chinese (MiSans) ----------------
++ label {
+  id = "__timeout__"
+  text = "·  %d 秒后自动启动"
+  visible = false
+  font = "Afterflare MiSans Small 22"
+  color = "#c8edff"
+  align = "left"
+  left = 356
+  top = 218
+  width = 300
+  height = 40
+}
+
+# ---------------- terminal/help window text colour is GRUB-managed ----------------
+
+# ---------------- Ventoy-only dynamic hotkey hint ----------------
++ label {
+  text = "@VTOY_HOTKEY_TIP@"
+  font = "Afterflare MiSans Small 18"
+  color = "#8dd6f2"
+  align = "left"
+  left = 120
+  top = 1017
+  width = 1350
+  height = 40
+}

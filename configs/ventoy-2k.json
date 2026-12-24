@@ -1,0 +1,15 @@
+{
+    "theme": {
+        "file": "/ventoy/theme/afterflare-2k/theme-ventoy.txt",
+        "gfxmode": "2560x1440",
+        "ventoy_left": "43%",
+        "ventoy_top": "95%",
+        "ventoy_color": "#8dd6f2",
+        "fonts": [
+            "/ventoy/theme/afterflare-2k/fonts/menu40.pf2",
+            "/ventoy/theme/afterflare-2k/fonts/small29.pf2",
+            "/ventoy/theme/afterflare-2k/fonts/orbitron32.pf2",
+            "/ventoy/theme/afterflare-2k/fonts/small24.pf2"
+        ]
+    }
+}
