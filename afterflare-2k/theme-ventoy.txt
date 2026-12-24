@@ -1,3 +1,4 @@
+ventoy_left_top_color: "@43%@95%@#8dd6f2@"
 # ==========================================================================
 #  Afterflare -- 流萤 · 末光   |   2560x1440   |   Ventoy variant
 #  GRUB2 / Ventoy theme.  Fonts must be loaded separately (see README).

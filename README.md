@@ -21,8 +21,8 @@
 - **星辉选中条**：由 `source/selection-original.png` 做九宫格，左端带 ▶，右端带星芒；选中/未选中文字基线对齐。
 - **子菜单、帮助窗、命令行终端**：深蓝玻璃面板 `terminal_*.png`。
 - **字体**：Orbitron + MiSans，转成 GRUB PF2 位图字库（Menu 30/40、Small 22/29、Small 18/24、Orbitron 24/32）。
-- **Ventoy 底部统一**：`@VTOY_HOTKEY_TIP@` 热键提示与 Ventoy 版本信息同色同基线，`ventoy_left` 43% / `ventoy_top` 95%。
-- **Ventoy 兼容性修正**：`ventoy_top` 必须写整数百分比（94.8% 会让 Ventoy 1.1.19 double free 崩溃）；`configs/` 里已改成 95%。
+- **Ventoy 底部统一**：`@VTOY_HOTKEY_TIP@` 热键提示与 Ventoy 版本信息同色同基线；位置与颜色写在 `theme-ventoy.txt` 第一行的 `ventoy_left_top_color: "@43%@95%@#8dd6f2@"`，不需要写进 `ventoy.json`。
+- **Ventoy 兼容性修正**：`ventoy_left_top_color` 里的百分比必须写整数（94.8% 会让 Ventoy 1.1.19 double free 崩溃）；当前为 95%。
 
 ## 下载
 
@@ -129,13 +129,13 @@
 - QEMU 11.1.4 + OVMF：GNU GRUB 2.14 UEFI 1920×1080 实际启动主题，菜单、选中条、字体、动态倒计时、方向键切换均正常。
 - QEMU 11.1.4（BIOS）+ Ventoy 1.1.19 1920×1080：`theme-ventoy.txt` 加载正常，`@VTOY_HOTKEY_TIP@` 正常显示，选中条与字体正常。
 - 换用用户新字标并重新生成后，又在 QEMU 11.1.4 里复测了 GRUB 2.14 UEFI 与 Ventoy 1.1.19 BIOS 的 1080p 启动（上方三张实机截图即最新结果）。
-- 实测遇到并修复：GRUB 全局属性（`terminal-border` 等）的值必须加引号；Ventoy 的 `ventoy_top` 不能写小数百分比。
+- 实测遇到并修复：GRUB 全局属性（`terminal-border` 等）的值必须加引号；Ventoy 的 `ventoy_left_top_color` 百分比不能写小数（当前用 `43%@95%`）。
 
 ## 注意事项 / FAQ
 
 - **倒计时不显示？** 主题使用两条 `id = "__timeout__"` 标签，初始 `visible=false`，只有配置里 `set timeout=N` 才由 GRUB 动态显示；没有 timeout 就隐藏是正常行为。Ventoy 默认没有 timeout。
 - **滚动条什么时候出现？** 一屏 9 项；总数多于 9 时出现。公式是 `(height + item_spacing - 2*item_padding - 上下padding) / (item_height + item_spacing)`，1080p `height=630`、2K `height=846`。
-- **Ventoy 版本信息和热键提示**：`ventoy_left: 43%`、`ventoy_top: 95%`、`ventoy_color: #8dd6f2`，热键标签用 MiSans Small 18（2K: 24），同色同基线。**不要改成 `94.8%` 等小数**，Ventoy 1.1.19 可能崩溃。
+- **Ventoy 版本信息和热键提示**：位置与颜色写在 `theme-ventoy.txt` 的**第一行**（不能在它前面加空行/注释/BOM）：`ventoy_left_top_color: "@43%@95%@#8dd6f2@"`。Ventoy 打开主题时会解析它并设置 `VTLE_LFT/VTLE_TOP/VTLE_CLR`，所以 **`ventoy.json` 里不要再写 `ventoy_left` / `ventoy_top` / `ventoy_color`**。热键标签用 MiSans Small 18（2K: 24），同色同基线。**不要改成 `94.8%` 等小数**，Ventoy 1.1.19 可能崩溃。
 - **普通 GRUB2 与 Ventoy 提示不同**：GRUB2 版底部是烘焙的 `Enter / e / c / Tab`；Ventoy 版只有 `@VTOY_HOTKEY_TIP@` 动态标签，由 Ventoy 按当前语言显示 `L / F1–F6`。
 - **缺字或方框**：先确认 `loadfont` 的 4 个 PF2 已加载（且与分辨率对应），再 `set theme=...`。
 - **`theme.txt` 与 `theme-ventoy.txt` 都要改**：如果调字号/位置，两份配置都要改。
