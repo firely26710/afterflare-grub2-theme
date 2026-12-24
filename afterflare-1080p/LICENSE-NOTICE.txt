@@ -8,8 +8,11 @@ Fonts used in this theme:
             See licenses/MiSans-license.pdf and https://hyperos.mi.com/font
             PF2 bitmap fonts in this folder are converted from MiSans.
 
-Artwork: the supplied Firefly · Afterflare image and the character belong to their
-respective rights holders (miHoYo / HoYoverse). This is an unofficial fan theme;
-please do not redistribute the artwork commercially.
+Artwork notice: the background and character artwork are modified from official
+Honkai: Star Rail (Firefly · Afterflare) images with supplied reference assets.
+All character and artwork rights belong to their respective rights holders
+(miHoYo / HoYoverse). This is an unofficial fan theme and is not endorsed by
+them. Please do not redistribute the artwork commercially.
+See ARTWORK-NOTICE.md for details.
 
 Theme layout and generated assets: free for personal use with this theme.

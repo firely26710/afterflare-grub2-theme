@@ -8,6 +8,8 @@
 
 </div>
 
+> **图片来源说明**：本主题的人物、背景等美术素材**基于《崩坏：星穹铁道》官方图片修改**（对齐、抠图、合成等），并非官方发布，版权归米哈游 / HoYoverse 等原权利人所有。详见 [ARTWORK-NOTICE.md](ARTWORK-NOTICE.md)。
+
 ![Afterflare 1080p 预览](previews/preview-1080p.png)
 
 ## 特性
@@ -162,6 +164,6 @@
 
 ## Credits
 
-- Character / original artwork: 《崩坏：星穹铁道》 流萤·末光 — miHoYo / HoYoverse (unofficial fan work).
+- Character / original artwork: 《崩坏：星穹铁道》 流萤·末光 — miHoYo / HoYoverse. The theme art is **modified from official artwork**; it is an unofficial fan work. See [ARTWORK-NOTICE.md](ARTWORK-NOTICE.md).
 - Fonts: The Orbitron Project Authors (SIL OFL 1.1) · Xiaomi MiSans.
 - Built with Python, Pillow, fontTools, FreeType and rembg; validated on QEMU with GNU GRUB 2.14 UEFI and Ventoy 1.1.19 BIOS.
