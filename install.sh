@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Afterflare theme — interactive installer for Linux
-# Supports: Ventoy USB (1080p / 2K / auto by resolution) and native GRUB2.
+# Firefly·Afterflare | 流萤·末光 — interactive installer for Linux
+# Supports: Ventoy USB (16:9 + 16:10) and native GRUB2.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
@@ -12,7 +12,7 @@ pause() { local msg="${1:-按 Enter 退出...}"; read -r -p "$msg" _ || true; }
 
 if [ "$#" -gt 0 ] && { [ "$1" = "-h" ] || [ "$1" = "--help" ]; }; then
   cat <<'EOF'
-Afterflare 主题交互安装脚本（Linux）
+Firefly·Afterflare | 流萤·末光 — 主题交互安装脚本（Linux）
 
 用法： sudo bash install.sh
 
@@ -225,7 +225,7 @@ install_grub() {
   echo "将执行："
   echo "  - 复制 $theme_dir 到 $grubdir/themes/$theme_dir"
   echo "  - 备份并更新 /etc/default/grub 的 GRUB_THEME / GRUB_GFXMODE"
-  echo "  - 更新 /etc/grub.d/40_custom 中的 Afterflare loadfont/theme 片段"
+  echo "  - 更新 /etc/grub.d/40_custom 中的 Firefly·Afterflare loadfont/theme 片段"
   read -r -p "确认继续？[y/N] " ans
   [[ "$ans" =~ ^[Yy]$ ]] || return 0
 
@@ -290,9 +290,9 @@ PY
 }
 
 echo "================================================"
-echo " Afterflare · 流萤·末光 — 交互式主题安装脚本"
+echo " Firefly·Afterflare | 流萤·末光 — 交互式主题安装脚本"
 echo "================================================"
-echo "1) Ventoy U盘（1080p + 2K / 自动分辨率）"
+echo "1) Ventoy U盘（16:9 + 16:10 / 自动分辨率）"
 echo "2) 本机 GRUB2 主题（/boot/grub）"
 echo "0) 退出"
 while true; do

@@ -1,5 +1,5 @@
 ﻿#Requires -Version 5.1
-# Afterflare theme - interactive installer for Windows (Ventoy USB)
+# Firefly·Afterflare | 流萤·末光 - interactive installer for Windows (Ventoy USB)
 param([switch]$Help, [string]$VentoyRoot = '', [string]$Mode = '', [switch]$Yes)
 
 $ErrorActionPreference = 'Stop'
@@ -8,7 +8,7 @@ $D1080 = Join-Path $Root 'afterflare-1080p'
 $D2K = Join-Path $Root 'afterflare-2k'
 
 if ($Help) {
-    Write-Host 'Afterflare 主题交互安装脚本（Windows / Ventoy）'
+    Write-Host 'Firefly·Afterflare | 流萤·末光 — 主题交互安装脚本（Windows / Ventoy）'
     Write-Host ''
     Write-Host '用法： powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1'
     Write-Host '或双击 install.bat'
@@ -54,7 +54,7 @@ try {
     if (-not (Test-Path -LiteralPath (Join-Path $D2K 'theme-ventoy.txt'))) { Fail '找不到 afterflare-2k 主题目录。' }
 
     Write-Host '================================================'
-    Write-Host ' Afterflare · 流萤·末光 — 交互式主题安装脚本'
+    Write-Host ' Firefly·Afterflare | 流萤·末光 — 交互式主题安装脚本'
     Write-Host '================================================'
     Write-Host 'Windows 版：安装到 Ventoy U盘（GRUB2 系统安装请用 Linux 版 install.sh）'
     Write-Host ''
