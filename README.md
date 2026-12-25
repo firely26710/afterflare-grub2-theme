@@ -146,6 +146,7 @@ sudo bash install.sh
 - [GRUB2 · 1080p](previews/preview-1080p.png) / [2K](previews/preview-2k.png)
 - [Ventoy · 1080p 中文热键](previews/preview-1080p-ventoy-zh.png) / [英文热键](previews/preview-1080p-ventoy-en.png) / [2K](previews/preview-2k-ventoy-en.png)
 - [Ventoy · 2560×1600 实际启动截图（QEMU UEFI）](previews/qemu-ventoy-2560x1600-actual.png)
+- [Ventoy · 1920×1200 实际启动截图（QEMU UEFI）](previews/qemu-ventoy-1920x1200-actual.png)
 - [滚动条（12 项、显示 9 项）](previews/preview-1080p-scroll.png)
 - [帮助窗样式（示意）](previews/preview-1080p-help.png)
 
@@ -165,8 +166,17 @@ sudo bash install.sh
 - QEMU 11.1.4 + OVMF：GNU GRUB 2.14 UEFI 1920×1080 实际启动主题，菜单、选中条、字体、动态倒计时、方向键切换均正常。
 - QEMU 11.1.4（BIOS）+ Ventoy 1.1.19 1920×1080：`theme-ventoy.txt` 加载正常，`@VTOY_HOTKEY_TIP@` 正常显示，选中条与字体正常。
 - 换用用户新字标并重新生成后，又在 QEMU 11.1.4 里复测了 GRUB 2.14 UEFI 与 Ventoy 1.1.19 BIOS 的 1080p 启动（上方三张实机截图即最新结果）。
-- 2560×1600 UEFI QEMU 实测（临时 `gfxmode=2560x1600`，64 MB VGA）：`resolution_fit` 命中 `theme-2560x1600.txt`，热键提示贴底并与 Ventoy 版本信息同基线（[截图](previews/qemu-ventoy-2560x1600-actual.png)）。
+- 2026-12-25 用 installer 的 auto 模式更新 U 盘后，在 UEFI QEMU（OVMF，64 MB VGA）中分别以 `gfxmode=2560x1600` 与 `1920x1200` 实测：`resolution_fit` 分别命中 `theme-2560x1600.txt` / `theme-1920x1200.txt`；16:10 新背景的人物比例正常，热键贴底并与 Ventoy 版本信息同基线。见下方截图。
 - 实测遇到并修复：GRUB 全局属性（`terminal-border` 等）的值必须加引号；Ventoy 的 `ventoy_left_top_color` 百分比不能写小数（当前用 `43%@95%`）。
+
+### 16:10 QEMU 实测截图（更新后的 U 盘）
+
+<p align="center">
+  <a href="previews/qemu-ventoy-2560x1600-actual.png"><img src="previews/qemu-ventoy-2560x1600-actual.png" width="49%" alt="Ventoy 2560x1600 UEFI QEMU 实测"></a>
+  <a href="previews/qemu-ventoy-1920x1200-actual.png"><img src="previews/qemu-ventoy-1920x1200-actual.png" width="49%" alt="Ventoy 1920x1200 UEFI QEMU 实测"></a>
+</p>
+
+左：2560×1600 ｜ 右：1920×1200（均为 Ventoy UEFI、16:10 新背景、更新后的 U 盘；为停止 10 秒倒计时，截图前按过一次方向键，所以画面中不显示倒计时文字。）
 
 ## 注意事项 / FAQ
 
