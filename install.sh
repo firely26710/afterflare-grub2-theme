@@ -17,7 +17,7 @@ Afterflare 主题交互安装脚本（Linux）
 用法： sudo bash install.sh
 
 选择安装方式：
-  1) Ventoy U 盘：复制 1080p + 2K 两套主题，按分辨率自动匹配（resolution_fit）
+  1) Ventoy U 盘：复制 1080p + 2K 两套主题（含 16:10），按分辨率自动匹配（resolution_fit）
   2) 本机 GRUB2：安装主题、修改 /etc/default/grub 与 /etc/grub.d/40_custom
 
 脚本会先备份所有要修改的配置文件；不会改动其他主题和别的 ventoy.json 插件。
@@ -95,18 +95,22 @@ install_ventoy() {
   echo
   echo "主要主题目录: $vroot/ventoy/$tname/"
   echo "选择要启用的分辨率："
-  echo "  1) 自动适配（推荐）— 同时安装 1080p + 2K，Ventoy 根据屏幕分辨率自动选择"
-  echo "  2) 只启用 1920×1080 主题"
-  echo "  3) 只启用 2560×1440 主题"
+  echo "  1) 自动适配（推荐）— 同时安装 16:9 与 16:10，Ventoy 根据屏幕分辨率自动选择"
+  echo "  2) 只启用 1920×1080（16:9）"
+  echo "  3) 只启用 2560×1440（16:9）"
+  echo "  4) 只启用 1920×1200（16:10）"
+  echo "  5) 只启用 2560×1600（16:10）"
   echo "  0) 返回"
   while true; do
-    read -r -p "请选择 [1-3,0]: " ans
+    read -r -p "请选择 [1-5,0]: " ans
     case "$ans" in
       1) mode=auto; break ;;
       2) mode=1080p; break ;;
       3) mode=2k; break ;;
+      4) mode=1200p; break ;;
+      5) mode=1600p; break ;;
       0) return 0 ;;
-      *) echo "请输入 1、2、3 或 0。" ;;
+      *) echo "请输入 1–5 或 0。" ;;
     esac
   done
 
@@ -115,9 +119,11 @@ install_ventoy() {
   echo "  - 复制 afterflare-1080p、afterflare-2k 到 $vroot/ventoy/$tname/"
   echo "  - 备份并更新 $vroot/ventoy/ventoy.json 的 theme 对象（control / menu_class 等其他字段保留）"
   case "$mode" in
-    auto) echo "  - 模式: resolution_fit=1, default_file=0, gfxmode=max";;
-    1080p) echo "  - 模式: 1920x1080";;
-    2k) echo "  - 模式: 2560x1440";;
+    auto) echo "  - 模式: resolution_fit=1, default_file=0, gfxmode=max（16:9 + 16:10 自动）";;
+    1080p) echo "  - 模式: 1920x1080 (16:9)";;
+    2k) echo "  - 模式: 2560x1440 (16:9)";;
+    1200p) echo "  - 模式: 1920x1200 (16:10)";;
+    1600p) echo "  - 模式: 2560x1600 (16:10)";;
   esac
   read -r -p "确认继续？[y/N] " ans
   [[ "$ans" =~ ^[Yy]$ ]] || return 0
@@ -164,6 +170,12 @@ elif mode == '1080p':
              'fonts': fonts1080}
 elif mode == '2k':
     theme = {'file': f2k + '/theme-ventoy.txt', 'gfxmode': '2560x1440',
+             'fonts': fonts2k}
+elif mode == '1200p':
+    theme = {'file': f1080 + '/theme-1920x1200.txt', 'gfxmode': '1920x1200',
+             'fonts': fonts1080}
+elif mode == '1600p':
+    theme = {'file': f2k + '/theme-2560x1600.txt', 'gfxmode': '2560x1600',
              'fonts': fonts2k}
 else:
     sys.exit('unknown mode')

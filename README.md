@@ -1,8 +1,10 @@
 <div align="center">
 
-# Afterflare · 流萤·末光
+# Firefly·Afterflare | 流萤·末光
 
 **GRUB2 / Ventoy 启动主题 · 1920×1080 + 2560×1440**
+
+**16:10 适配：1920×1200 / 2560×1600（单独背景，人物不拉伸）**
 
 《崩坏：星穹铁道》流萤·末光（Firefly · Afterflare）非官方同人主题
 
@@ -14,7 +16,7 @@
 
 ## 特性
 
-- **双分辨率**：1920×1080 与 2560×1440 独立渲染；2K 版不是把 1080p 简单拉大。
+- **双分辨率 + 16:10**：1920×1080 与 2560×1440 独立渲染（2K 版不是把 1080p 简单拉大）；另提供 16:10 的 1920×1200 / 2560×1600（使用专门的 16:10 背景，只在底部延伸水面，人物不拉伸）。
 - **双平台**：普通 GRUB2 用 `theme.txt`，Ventoy 用 `theme-ventoy.txt`。
 - **人物修复（官方原图）**：用 2560×1440 官方原图经 SIFT + ECC 对齐、isnet-anime 整人抠图后，替换回原背景里的人物（含头发、服装与光翼）；原背景构图保持不变，不是把整个背景换成官方图。
 - **右下角新字标**：换成用户重新抠的 1909×824 透明 PNG（无损原图，已存为 `source/wordmark-cutout.png`）；右边距 66、底对齐 y=1075，使用 440px 宽并加贴字形的柔和阴影。
@@ -47,9 +49,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
 - 自动查找带 `\ventoy\ventoy.json` 的 Ventoy 分区（找不到时会让你输入盘符）。
-- 可选自动适配（同时装入 1080p + 2K，启用 `resolution_fit`）、只启用 1080p 或只启用 2K。
+- 可选自动适配（同时装入 16:9 + 16:10，启用 `resolution_fit`）、或单独启用 1080p / 2K / 1200p / 1600p。
 - 只替换 `ventoy.json` 的 `theme` 对象，`control`、`menu_class` 等其他字段保持；原文件备份为 `ventoy.json.afterflare.bak-时间`。
-- 非交互用法：`powershell -File .\install.ps1 -VentoyRoot "H:\" -Mode auto -Yes`（`-Mode` 可为 `auto` / `1080p` / `2k`）。
+- 非交互用法：`powershell -File .\install.ps1 -VentoyRoot "H:\" -Mode auto -Yes`（`-Mode` 可为 `auto` / `1080p` / `2k` / `1200p` / `1600p`）。
 - Windows 版仅用于 Ventoy；原生 GRUB2 请用 Linux 脚本。
 
 ### Linux（Ventoy U盘 / 本机 GRUB2）
@@ -58,7 +60,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
 sudo bash install.sh
 ```
 
-- 菜单 1：安装到 Ventoy U盘。自动在 `/media`、`/run/media`、`/mnt` 下查找 Ventoy 分区（也可手动输入挂载点），可选自动分辨率 / 1080p / 2K。
+- 菜单 1：安装到 Ventoy U盘。自动在 `/media`、`/run/media`、`/mnt` 下查找 Ventoy 分区（也可手动输入挂载点），可选自动分辨率 / 1080p / 2K / 1200p / 1600p（1200p=1920×1200，1600p=2560×1600，均为 16:10）。
 - 菜单 2：安装到本机 GRUB2：自动检测 `/boot/grub` 或 `/boot/grub2`，备份并更新 `/etc/default/grub` 与 `/etc/grub.d/40_custom`，然后执行 `update-grub` / `grub2-mkconfig`。
 - 需要 `python3`（用于安全修改 JSON 和 GRUB 配置）。
 - 脚本不会上传任何东西，也不会改动你的其他主题或 `ventoy.json` 里的其他插件；所有修改前都有时间戳备份。

@@ -14,7 +14,8 @@ if ($Help) {
     Write-Host '或双击 install.bat'
     Write-Host ''
     Write-Host '会把 afterflare-1080p / afterflare-2k 复制到 Ventoy 数据分区，并合并 ventoy.json 的 theme 对象。'
-    Write-Host '可自动安装 1080p + 2K（resolution_fit 自动选）或单分辨率。'
+    Write-Host '可自动安装 16:9 + 16:10（resolution_fit 自动选）或单分辨率。'
+    Write-Host '-Mode 可用： auto、1080p、2k、1200p、1600p。'
     Write-Host '可选参数： -VentoyRoot <路径> 直接指定 Ventoy 数据分区根目录。'
     exit 0
 }
@@ -104,33 +105,39 @@ try {
     Write-Host ''
     Write-Host ('Ventoy 主题目录: ' + (Join-Path $vroot ('ventoy\' + $themeFolder)) + '\')
     Write-Host '选择要启用的分辨率：'
-    Write-Host '  1) 自动适配（推荐）— 同时安装 1080p + 2K，Ventoy 根据屏幕分辨率自动选择'
-    Write-Host '  2) 只启用 1920×1080 主题'
-    Write-Host '  3) 只启用 2560×1440 主题'
+    Write-Host '  1) 自动适配（推荐）— 同时安装 16:9 与 16:10，Ventoy 根据屏幕分辨率自动选择'
+    Write-Host '  2) 只启用 1920×1080（16:9）'
+    Write-Host '  3) 只启用 2560×1440（16:9）'
+    Write-Host '  4) 只启用 1920×1200（16:10）'
+    Write-Host '  5) 只启用 2560×1600（16:10）'
     Write-Host '  0) 退出'
     $mode = $Mode
     if ([string]::IsNullOrWhiteSpace($mode)) {
         while ($true) {
-            $m = Read-Host '请选择 [1-3,0]'
+            $m = Read-Host '请选择 [1-5,0]'
             if ($m -eq '1') { $mode = 'auto'; break }
             elseif ($m -eq '2') { $mode = '1080p'; break }
             elseif ($m -eq '3') { $mode = '2k'; break }
+            elseif ($m -eq '4') { $mode = '1200p'; break }
+            elseif ($m -eq '5') { $mode = '1600p'; break }
             elseif ($m -eq '0') { exit 0 }
-            else { Write-Host '请输入 1、2、3 或 0。' }
+            else { Write-Host '请输入 1–5 或 0。' }
         }
     }
     else {
         $mode = $Mode.Trim().ToLower()
-        if (($mode -ne 'auto') -and ($mode -ne '1080p') -and ($mode -ne '2k')) { Fail '无效的 -Mode，应为 auto、1080p 或 2k。' }
+        if (($mode -ne 'auto') -and ($mode -ne '1080p') -and ($mode -ne '2k') -and ($mode -ne '1200p') -and ($mode -ne '1600p')) { Fail '无效的 -Mode，应为 auto、1080p、2k、1200p 或 1600p。' }
     }
 
     Write-Host ''
     Write-Host '将执行：'
     Write-Host ('  - 复制 afterflare-1080p、afterflare-2k 到 ' + (Join-Path $vroot ('ventoy\' + $themeFolder)) + '\')
     Write-Host ('  - 备份并更新 ' + $jsonPath + ' 的 theme 对象（control / menu_class 等其他字段保留）')
-    if ($mode -eq 'auto') { Write-Host '  - 模式: resolution_fit=1, default_file=0, gfxmode=max' }
-    elseif ($mode -eq '1080p') { Write-Host '  - 模式: 1920x1080' }
-    else { Write-Host '  - 模式: 2560x1440' }
+    if ($mode -eq 'auto') { Write-Host '  - 模式: resolution_fit=1, default_file=0, gfxmode=max（16:9 + 16:10 自动）' }
+    elseif ($mode -eq '1080p') { Write-Host '  - 模式: 1920x1080 (16:9)' }
+    elseif ($mode -eq '2k') { Write-Host '  - 模式: 2560x1440 (16:9)' }
+    elseif ($mode -eq '1200p') { Write-Host '  - 模式: 1920x1200 (16:10)' }
+    else { Write-Host '  - 模式: 2560x1600 (16:10)' }
     if (-not $Yes) {
         if (-not (Read-YesNo '确认继续？' $false)) { Write-Host '已取消。'; exit 0 }
     }
@@ -164,8 +171,14 @@ try {
     elseif ($mode -eq '1080p') {
         $theme = [ordered]@{ file = ($f1080 + '/theme-ventoy.txt'); gfxmode = '1920x1080'; fonts = $fonts1080 }
     }
-    else {
+    elseif ($mode -eq '2k') {
         $theme = [ordered]@{ file = ($f2k + '/theme-ventoy.txt'); gfxmode = '2560x1440'; fonts = $fonts2k }
+    }
+    elseif ($mode -eq '1200p') {
+        $theme = [ordered]@{ file = ($f1080 + '/theme-1920x1200.txt'); gfxmode = '1920x1200'; fonts = $fonts1080 }
+    }
+    else {
+        $theme = [ordered]@{ file = ($f2k + '/theme-2560x1600.txt'); gfxmode = '2560x1600'; fonts = $fonts2k }
     }
     $themeObj = [pscustomobject]$theme
     if ($data.PSObject.Properties.Match('theme').Count -gt 0) { $data.theme = $themeObj }
