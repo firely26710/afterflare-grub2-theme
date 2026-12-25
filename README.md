@@ -170,7 +170,7 @@ sudo bash install.sh
 
 - **倒计时不显示？** 主题使用两条 `id = "__timeout__"` 标签，初始 `visible=false`，只有配置里 `set timeout=N` 才由 GRUB 动态显示；没有 timeout 就隐藏是正常行为。Ventoy 默认没有 timeout。
 - **滚动条什么时候出现？** 一屏 9 项；总数多于 9 时出现。公式是 `(height + item_spacing - 2*item_padding - 上下padding) / (item_height + item_spacing)`，1080p `height=630`、2K `height=846`。
-- **非标准分辨率（2560×1600 等）**：Ventoy 热键标签的 `top` 已改成相对值 `"94%+1"`（不再用写死像素的 1355/1017），高度变化时仍贴底并与版本信息同一基线。`resolution_fit` 另外支持 `afterflare-2k/theme-2560x1600.txt`（16:10 用 2K 布局）和 `afterflare-1080p/theme-1920x1200.txt`（16:10 用 1080p 布局）。
+- **非标准分辨率（2560×1600 等）**：Ventoy 热键标签的 `top` 已改成相对值 `"94%+1"`（不再用写死像素的 1355/1017），高度变化时仍贴底并与版本信息同一基线。`resolution_fit` 另外支持 `afterflare-2k/theme-2560x1600.txt`（16:10 用 2K 布局）和 `afterflare-1080p/theme-1920x1200.txt`（16:10 用 1080p 布局）。 16:10 版使用单独生成的 background-ventoy-2560x1600.png / background-ventoy-1920x1200.png：画面保持 16:9 原比例，只在底部延伸水面（不是把 16:9 背景硬拉伸），人物不会被拉长。
 - **Ventoy 版本信息和热键提示**：位置与颜色写在 `theme-ventoy.txt` 的**第一行**（不能在它前面加空行/注释/BOM）：`ventoy_left_top_color: "@43%@95%@#8dd6f2@"`。Ventoy 打开主题时会解析它并设置 `VTLE_LFT/VTLE_TOP/VTLE_CLR`，所以 **`ventoy.json` 里不要再写 `ventoy_left` / `ventoy_top` / `ventoy_color`**。热键标签用 MiSans Small 18（2K: 24），同色同基线。**不要改成 `94.8%` 等小数**，Ventoy 1.1.19 可能崩溃。
 - **普通 GRUB2 与 Ventoy 提示不同**：GRUB2 版底部是烘焙的 `Enter / e / c / Tab`；Ventoy 版只有 `@VTOY_HOTKEY_TIP@` 动态标签，由 Ventoy 按当前语言显示 `L / F1–F6`。
 - **缺字或方框**：先确认 `loadfont` 的 4 个 PF2 已加载（且与分辨率对应），再 `set theme=...`。

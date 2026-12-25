@@ -5,7 +5,7 @@ ventoy_left_top_color: "@43%@95%@#8dd6f2@"
 # ==========================================================================
 
 title-text: ""
-desktop-image: "background-ventoy.png"
+desktop-image: "background-ventoy-2560x1600.png"
 desktop-image-scale-method: "stretch"
 desktop-color: "#020a16"
 
