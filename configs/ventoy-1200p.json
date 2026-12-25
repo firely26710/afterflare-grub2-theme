@@ -1,0 +1,12 @@
+{
+    "theme": {
+        "file": "/ventoy/theme/afterflare-1080p/theme-1920x1200.txt",
+        "gfxmode": "1920x1200",
+        "fonts": [
+            "/ventoy/theme/afterflare-1080p/fonts/menu30.pf2",
+            "/ventoy/theme/afterflare-1080p/fonts/small22.pf2",
+            "/ventoy/theme/afterflare-1080p/fonts/orbitron24.pf2",
+            "/ventoy/theme/afterflare-1080p/fonts/small18.pf2"
+        ]
+    }
+}

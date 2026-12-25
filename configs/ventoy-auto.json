@@ -1,0 +1,23 @@
+{
+    "theme": {
+        "file": [
+            "/ventoy/theme/afterflare-2k/theme-2560x1440.txt",
+            "/ventoy/theme/afterflare-2k/theme-2560x1600.txt",
+            "/ventoy/theme/afterflare-1080p/theme-1920x1080.txt",
+            "/ventoy/theme/afterflare-1080p/theme-1920x1200.txt"
+        ],
+        "gfxmode": "max",
+        "default_file": 0,
+        "resolution_fit": 1,
+        "fonts": [
+            "/ventoy/theme/afterflare-1080p/fonts/menu30.pf2",
+            "/ventoy/theme/afterflare-1080p/fonts/small22.pf2",
+            "/ventoy/theme/afterflare-1080p/fonts/orbitron24.pf2",
+            "/ventoy/theme/afterflare-1080p/fonts/small18.pf2",
+            "/ventoy/theme/afterflare-2k/fonts/menu40.pf2",
+            "/ventoy/theme/afterflare-2k/fonts/small29.pf2",
+            "/ventoy/theme/afterflare-2k/fonts/orbitron32.pf2",
+            "/ventoy/theme/afterflare-2k/fonts/small24.pf2"
+        ]
+    }
+}

@@ -1,0 +1,12 @@
+{
+    "theme": {
+        "file": "/ventoy/theme/afterflare-2k/theme-2560x1600.txt",
+        "gfxmode": "2560x1600",
+        "fonts": [
+            "/ventoy/theme/afterflare-2k/fonts/menu40.pf2",
+            "/ventoy/theme/afterflare-2k/fonts/small29.pf2",
+            "/ventoy/theme/afterflare-2k/fonts/orbitron32.pf2",
+            "/ventoy/theme/afterflare-2k/fonts/small24.pf2"
+        ]
+    }
+}
