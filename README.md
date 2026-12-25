@@ -34,6 +34,35 @@
   - `afterflare-all.zip` — 全部内容（两套主题 + 预览 + 配置 + 许可）
 - 或者 `git clone https://github.com/firely26710/afterflare-grub2-theme.git`
 
+## 交互式安装脚本（Windows / Linux）
+
+仓库根目录附带两个交互脚本；会先显示操作摘要并向你确认，修改前自动备份配置文件。
+
+### Windows（Ventoy U盘）
+
+双击 `install.bat`，或在 PowerShell 里执行：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
+```
+
+- 自动查找带 `\ventoy\ventoy.json` 的 Ventoy 分区（找不到时会让你输入盘符）。
+- 可选自动适配（同时装入 1080p + 2K，启用 `resolution_fit`）、只启用 1080p 或只启用 2K。
+- 只替换 `ventoy.json` 的 `theme` 对象，`control`、`menu_class` 等其他字段保持；原文件备份为 `ventoy.json.afterflare.bak-时间`。
+- 非交互用法：`powershell -File .\install.ps1 -VentoyRoot "H:\" -Mode auto -Yes`（`-Mode` 可为 `auto` / `1080p` / `2k`）。
+- Windows 版仅用于 Ventoy；原生 GRUB2 请用 Linux 脚本。
+
+### Linux（Ventoy U盘 / 本机 GRUB2）
+
+```bash
+sudo bash install.sh
+```
+
+- 菜单 1：安装到 Ventoy U盘。自动在 `/media`、`/run/media`、`/mnt` 下查找 Ventoy 分区（也可手动输入挂载点），可选自动分辨率 / 1080p / 2K。
+- 菜单 2：安装到本机 GRUB2：自动检测 `/boot/grub` 或 `/boot/grub2`，备份并更新 `/etc/default/grub` 与 `/etc/grub.d/40_custom`，然后执行 `update-grub` / `grub2-mkconfig`。
+- 需要 `python3`（用于安全修改 JSON 和 GRUB 配置）。
+- 脚本不会上传任何东西，也不会改动你的其他主题或 `ventoy.json` 里的其他插件；所有修改前都有时间戳备份。
+
 ## 快速安装（Ventoy）
 
 1. 把 `afterflare-1080p` 和 `afterflare-2k` 两个文件夹都复制到 U 盘（第一分区）的 `/ventoy/theme/` 下（保留文件夹本身）：
@@ -93,6 +122,8 @@
 ├─ previews/           # 预览图 + QEMU 实机验证截图
 ├─ source/             # 原始素材：背景（人物已修）、官方原图、选中条、用户新抠的透明字标
 ├─ licenses/           # Orbitron OFL 与 MiSans 许可
+├─ install.sh          # Linux 交互式安装脚本（Ventoy / GRUB2）
+├─ install.ps1 / install.bat  # Windows 交互式 Ventoy 安装脚本
 ├─ README.md
 ├─ LICENSE             # MIT（主题配置与文案；字体/美术除外）
 └─ .gitignore          # _work/ 与 dist/ 不入库
