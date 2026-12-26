@@ -26,14 +26,14 @@
 
 ## 下载
 
-- **推荐**：[GitHub Releases 最新版](https://github.com/firely26710/afterflare-grub2-theme/releases/latest)
+- **推荐**：[GitHub Releases 最新版](https://github.com/firely26710/FireflyAfterflare-grub2-theme/releases/latest)
   - `afterflare-1080p.zip` — 1080p 主题（内含 1920×1200 的 16:10 别名）
   - `afterflare-2k.zip` — 2K 主题（内含 2560×1600 的 16:10 别名）
   - `afterflare-all.zip` — 两套主题 + 预览 + 配置 + 许可 + 安装脚本
 - 也可以直接 clone：
 
 ~~~bash
-git clone https://github.com/firely26710/afterflare-grub2-theme.git
+git clone https://github.com/firely26710/FireflyAfterflare-grub2-theme.git
 ~~~
 
 ## 安装
