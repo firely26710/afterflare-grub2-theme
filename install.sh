@@ -18,7 +18,7 @@ Firefly·Afterflare | 流萤·末光 — 主题交互安装脚本（Linux）
 
 选择安装方式：
   1) Ventoy U 盘：复制 1080p + 2K 两套主题（含 16:10），按分辨率自动匹配（resolution_fit）
-  2) 本机 GRUB2：安装主题、修改 /etc/default/grub 与 /etc/grub.d/40_custom
+  2) 本机 GRUB2：安装主题（含 16:10）、修改 /etc/default/grub 与 /etc/grub.d/40_custom
 
 脚本会先备份所有要修改的配置文件；不会改动其他主题和别的 ventoy.json 插件。
 EOF
@@ -199,7 +199,7 @@ PY
 
 # --------------------------------------------------------------- GRUB2
 install_grub() {
-  local grubdir='' choice ans theme_dir gfxmode custom
+  local grubdir='' choice ans theme_dir gfxmode theme_file snippet custom
   if [ -d /boot/grub ]; then grubdir=/boot/grub
   elif [ -d /boot/grub2 ]; then grubdir=/boot/grub2
   else die "没有找到 /boot/grub 或 /boot/grub2。这个脚本只支持常见的 GRUB2 安装布局。"
@@ -210,20 +210,25 @@ install_grub() {
   echo "检测到 GRUB 目录: $grubdir"
   echo "  1) 1920×1080  (afterflare-1080p)"
   echo "  2) 2560×1440  (afterflare-2k)"
+  echo "  3) 1920×1200  (afterflare-1080p, 16:10)"
+  echo "  4) 2560×1600  (afterflare-2k, 16:10)"
   echo "  0) 返回"
   while true; do
-    read -r -p "请选择分辨率 [1/2/0]: " choice
+    read -r -p "请选择分辨率 [1-4,0]: " choice
     case "$choice" in
-      1) theme_dir=afterflare-1080p; gfxmode=1920x1080; break ;;
-      2) theme_dir=afterflare-2k; gfxmode=2560x1440; break ;;
+      1) theme_dir=afterflare-1080p; gfxmode=1920x1080; theme_file=theme.txt; snippet=grub-1080p-snippet.cfg; break ;;
+      2) theme_dir=afterflare-2k; gfxmode=2560x1440; theme_file=theme.txt; snippet=grub-2k-snippet.cfg; break ;;
+      3) theme_dir=afterflare-1080p; gfxmode=1920x1200; theme_file=theme-grub-1920x1200.txt; snippet=grub-1200p-snippet.cfg; break ;;
+      4) theme_dir=afterflare-2k; gfxmode=2560x1600; theme_file=theme-grub-2560x1600.txt; snippet=grub-1600p-snippet.cfg; break ;;
       0) return 0 ;;
-      *) echo "请输入 1、2 或 0。" ;;
+      *) echo "请输入 1–4 或 0。" ;;
     esac
   done
   custom=/etc/grub.d/40_custom
   echo
   echo "将执行："
   echo "  - 复制 $theme_dir 到 $grubdir/themes/$theme_dir"
+  echo "  - 使用 $theme_file，gfxmode=$gfxmode"
   echo "  - 备份并更新 /etc/default/grub 的 GRUB_THEME / GRUB_GFXMODE"
   echo "  - 更新 /etc/grub.d/40_custom 中的 Firefly·Afterflare loadfont/theme 片段"
   read -r -p "确认继续？[y/N] " ans
@@ -233,7 +238,7 @@ install_grub() {
   cp -a "$ROOT/$theme_dir/." "$grubdir/themes/$theme_dir/"
   echo "已复制: $grubdir/themes/$theme_dir"
 
-  export AFTERFLARE_GRUBDIR="$grubdir" AFTERFLARE_GRUB_THEME_DIR="$theme_dir" AFTERFLARE_GRUB_GFX="$gfxmode" AFTERFLARE_ROOT="$ROOT"
+  export AFTERFLARE_GRUBDIR="$grubdir" AFTERFLARE_GRUB_THEME_DIR="$theme_dir" AFTERFLARE_GRUB_GFX="$gfxmode" AFTERFLARE_ROOT="$ROOT" AFTERFLARE_GRUB_THEME_FILE="$theme_file" AFTERFLARE_GRUB_SNIPPET="$snippet"
   python3 - <<'PY'
 import os, re, shutil, sys
 from pathlib import Path
@@ -243,8 +248,8 @@ grubdir=Path(os.environ['AFTERFLARE_GRUBDIR'])
 tname=os.environ['AFTERFLARE_GRUB_THEME_DIR']
 gfx=os.environ['AFTERFLARE_GRUB_GFX']
 root=Path(os.environ['AFTERFLARE_ROOT'])
-stem='1080p' if '1080' in tname else '2k'
-snippet=(root/'configs'/('grub-%s-snippet.cfg'%stem)).read_text(encoding='utf-8').rstrip()
+theme_file=os.environ['AFTERFLARE_GRUB_THEME_FILE']
+snippet=(root/'configs'/os.environ['AFTERFLARE_GRUB_SNIPPET']).read_text(encoding='utf-8').rstrip()
 start='# >>> Afterflare theme >>>'
 end='# <<< Afterflare theme <<<'
 stamp=datetime.now().strftime('%Y%m%d-%H%M%S')
@@ -258,7 +263,7 @@ def replace_block(s, newblock):
 dp=Path('/etc/default/grub')
 bak=dp.with_name(dp.name+'.afterflare.bak-'+stamp); shutil.copy2(dp,bak)
 s=dp.read_text(encoding='utf-8')
-block=start+'\nGRUB_THEME="'+str(grubdir/'themes'/tname/'theme.txt')+'"\nGRUB_GFXMODE="'+gfx+',auto"\n'+end+'\n'
+block=start+'\nGRUB_THEME="'+str(grubdir/'themes'/tname/theme_file)+'"\nGRUB_GFXMODE="'+gfx+',auto"\n'+end+'\n'
 dp.write_text(replace_block(s,block),encoding='utf-8')
 print('已备份: '+str(bak))
 
